@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugBlock - Consumer Insights Survey</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-hover: #1b5e20;
+            --background-color: #f4f6f4;
+            --card-background: #ffffff;
+            --text-color: #333333;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .survey-container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+
+        .header p {
+            color: #666;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background: #f0f7f0;
+            border-color: var(--primary-color);
+        }
+
+        .option-label input[type="radio"],
+        .option-label input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+        }
+
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .likert-option {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .likert-option:hover {
+            background: #f0f7f0;
+            border-color: var(--primary-color);
+        }
+
+        .likert-option input {
+            margin-top: 8px;
+            accent-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 40px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        #thank-you-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        #thank-you-message h2 {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="survey-container" id="survey-card">
+        <div class="header">
+            <h1>BugBlock Innovations</h1>
+            <p>Market Research & Consumer Preferences Survey</p>
+        </div>
+
+        <form id="bugblock-survey" onsubmit="submitSurvey(event)">
+            
+            <div class="question-block">
+                <div class="question-text">1. What is your current age category?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q1" value="Under 18" required> Under 18</label>
+                    <label class="option-label"><input type="radio" name="q1" value="18-24"> 18 – 24</label>
+                    <label class="option-label"><input type="radio" name="q1" value="25-34"> 25 – 34</label>
+                    <label class="option-label"><input type="radio" name="q1" value="35-49"> 35 – 49</label>
+                    <label class="option-label"><input type="radio" name="q1" value="50 or above"> 50 or above</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">2. How frequently do you engage in outdoor activities during summer (e.g., camping, hiking, festivals)?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q2" value="Daily" required> Daily</label>
+                    <label class="option-label"><input type="radio" name="q2" value="2-3 times a week"> 2 – 3 times a week</label>
+                    <label class="option-label"><input type="radio" name="q2" value="Once a week"> Once a week</label>
+                    <label class="option-label"><input type="radio" name="q2" value="1-2 times a month"> 1 – 2 times a month</label>
+                    <label class="option-label"><input type="radio" name="q2" value="Rarely or Never"> Rarely or Never</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">3. Which type of insect repellent product do you currently use most frequently?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q3" value="Chemical spray" required> Traditional chemical bug spray / Aerosols</label>
+                    <label class="option-label"><input type="radio" name="q3" value="Natural spray"> Natural / Organic bug sprays or lotions</label>
+                    <label class="option-label"><input type="radio" name="q3" value="Wearable bands"> Wearable insect repellent bands or patches</label>
+                    <label class="option-label"><input type="radio" name="q3" value="Electronic"> Electronic / Sonic repellent devices</label>
+                    <label class="option-label"><input type="radio" name="q3" value="None"> I do not use insect repellent products</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">4. On a scale of 1 to 5, how satisfied are you with your current insect repellent method?</div>
+                <div class="likert-scale">
+                    <label class="likert-option">1 (Low) <input type="radio" name="q4" value="1" required></label>
+                    <label class="likert-option">2 <input type="radio" name="q4" value="2"></label>
+                    <label class="likert-option">3 <input type="radio" name="q4" value="3"></label>
+                    <label class="likert-option">4 <input type="radio" name="q4" value="4"></label>
+                    <label class="likert-option">5 (High) <input type="radio" name="q4" value="5"></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">5. What is your primary complaint regarding traditional chemical bug sprays?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q5" value="Sticky" required> Sticky or greasy skin residue</label>
+                    <label class="option-label"><input type="radio" name="q5" value="Smell"> Harsh, unpleasant chemical odor</label>
+                    <label class="option-label"><input type="radio" name="q5" value="Health"> Health concerns regarding active synthetic chemicals (e.g., DEET)</label>
+                    <label class="option-label"><input type="radio" name="q5" value="Reapplication"> Inconvenience of constant and frequent reapplication</label>
+                    <label class="option-label"><input type="radio" name="q5" value="Environment"> Environmental waste caused by single-use aerosol cans</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">6. Would you prefer an insect repellent solution that does NOT require direct application to your skin?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q6" value="Yes" required> Yes, definitely</label>
+                    <label class="option-label"><input type="radio" name="q6" value="No"> No, I do not mind skin application</label>
+                    <label class="option-label"><input type="radio" name="q6" value="Indifferent"> Indifferent / No strong preference</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">7. How important is the visual design and aesthetic appearance of a wearable protection product to you?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q7" value="Extremely" required> Extremely Important - It must look like a fashionable lifestyle accessory</label>
+                    <label class="option-label"><input type="radio" name="q7" value="Somewhat"> Somewhat Important - I prefer neutral colors that blend in naturally</label>
+                    <label class="option-label"><input type="radio" name="q7" value="Not Important"> Not Important - I only care about the functional utility</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">8. Would you be more likely to purchase an insect repellent product if it used 100% natural, plant-based ingredients?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q8" value="Yes" required> Yes, eco-friendliness and natural ingredients are major priorities</label>
+                    <label class="option-label"><input type="radio" name="q8" value="No"> No, chemical effectiveness matters much more to me</label>
+                    <label class="option-label"><input type="radio" name="q8" value="Indifferent"> Indifferent / No preference</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">9. When purchasing an eco-friendly, reusable wristband (1 Band + 1 Cartridge), what maximum price is acceptable?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q9" value="Under 10" required> Under $10.00 CAD</label>
+                    <label class="option-label"><input type="radio" name="q9" value="10-14.99"> $10.00 – $14.99 CAD</label>
+                    <label class="option-label"><input type="radio" name="q9" value="15-19.99"> $15.00 – $19.99 CAD</label>
+                    <label class="option-label"><input type="radio" name="q9" value="20-24.99"> $20.00 – $24.99 CAD</label>
+                    <label class="option-label"><input type="radio" name="q9" value="Over 25"> $25.00 CAD or more</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">10. For a package of replacement scent cartridges (providing 2 additional weeks of protection), what price seems fair?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q10" value="Under 3" required> Under $3.00 CAD</label>
+                    <label class="option-label"><input type="radio" name="q10" value="3-4.99"> $3.00 – $4.99 CAD</label>
+                    <label class="option-label"><input type="radio" name="q10" value="5-6.99"> $5.00 – $6.99 CAD</label>
+                    <label class="option-label"><input type="radio" name="q10" value="Over 7"> $7.00 CAD or more</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">11. Where do you primarily purchase your outdoor equipment and personal care items? (Select all that apply)</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="checkbox" name="q11" value="Outdoor Retailers"> Specialized outdoor retailers (e.g., MEC, Sport Chek)</label>
+                    <label class="option-label"><input type="checkbox" name="q11" value="Mass Chains"> Large-scale retail chains (e.g., Canadian Tire, Walmart)</label>
+                    <label class="option-label"><input type="checkbox" name="q11" value="Pharmacies"> Pharmacies / Drugstores (e.g., Shoppers Drug Mart)</label>
+                    <label class="option-label"><input type="checkbox" name="q11" value="E-commerce"> Direct online e-commerce platforms (e.g., Amazon, Brand Websites)</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">12. How important is it that your outdoor gear is waterproof and built with medical-grade materials?</div>
+                <div class="likert-scale">
+                    <label class="likert-option">1 (Unimportant) <input type="radio" name="q12" value="1" required></label>
+                    <label class="likert-option">2 <input type="radio" name="q12" value="2"></label>
+                    <label class="likert-option">3 <input type="radio" name="q12" value="3"></label>
+                    <label class="likert-option">4 <input type="radio" name="q12" value="4"></label>
+                    <label class="likert-option">5 (Critical) <input type="radio" name="q12" value="5"></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">13. Which promotional channel would most likely influence you to discover a new lifestyle utility brand?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q13" value="Social Media" required> Social media content / Influencer endorsements (TikTok & Instagram)</label>
+                    <label class="option-label"><input type="radio" name="q13" value="Experiential"> Interactive pop-up booths at summer music festivals and live events</label>
+                    <label class="option-label"><input type="radio" name="q13" value="In-store"> Eyecatching displays near the checkout counters at retail stores</label>
+                    <label class="option-label"><input type="radio" name="q13" value="Word of Mouth"> Recommendations from friends and family members</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">14. Would you use a companion mobile app that sends push notifications when it is time to replace your repellent cartridge?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q14" value="Yes" required> Yes, that would be a very helpful and modern feature</label>
+                    <label class="option-label"><input type="radio" name="q14" value="No"> No, I prefer to track it myself without downloading an app</label>
+                    <label class="option-label"><input type="radio" name="q14" value="Maybe"> Maybe, depending on the storage space and app design</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">15. How likely would you be to purchase a BugBlock refillable silicone wristband that provides 2 weeks of continuous protection?</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q15" value="Extremely Likely" required> Extremely Likely</label>
+                    <label class="option-label"><input type="radio" name="q15" value="Somewhat Likely"> Somewhat Likely</label>
+                    <label class="option-label"><input type="radio" name="q15" value="Neutral"> Neutral / Undecided</label>
+                    <label class="option-label"><input type="radio" name="q15" value="Unlikely"> Unlikely or Extremely Unlikely</label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Survey Responses</button>
+        </form>
+    </div>
+
+    <div class="survey-container" id="thank-you-message">
+        <h2>Thank You for Your Valuable Feedback!</h2>
+        <p>Your responses have been successfully logged to help shape the future of eco-friendly personal insect protection.</p>
+    </div>
+
+    <script>
+        function submitSurvey(event) {
+            event.preventDefault();
+            document.getElementById('survey-card').style.display = 'none';
+            document.getElementById('thank-you-message').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
